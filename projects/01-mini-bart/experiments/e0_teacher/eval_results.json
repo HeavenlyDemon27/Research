@@ -1,0 +1,56 @@
+{
+  "model_name": "facebook/bart-large-cnn",  
+  "model": "E0",
+  "checkpoint": null,
+  "dataset": "abisee/cnn_dailymail:3.0.0",
+  "split": "test",
+  "num_examples": 11490,
+  "generation_config": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "min_new_tokens": 0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 3,
+    "do_sample": false,
+    "early_stopping": true
+  },
+  "rouge": {
+    "rouge1": 0.43605865595701615,
+    "rouge2": 0.21096750580132317,
+    "rougeL": 0.30931452448492325,
+    "rougeLsum": 0.3747509494245864
+  },
+  "source_overlap": {
+    "1-gram": {
+      "macro_copy_rate": 0.9917612342926074,
+      "macro_novel_rate": 0.00823876570739257,
+      "micro_copy_rate": 0.9934857122444903,
+      "micro_novel_rate": 0.006514287755509662,
+      "empty_summary_count": 0
+    },
+    "2-gram": {
+      "macro_copy_rate": 0.9036161142385568,
+      "macro_novel_rate": 0.09638388576144319,
+      "micro_copy_rate": 0.9165286480351166,
+      "micro_novel_rate": 0.08347135196488342,
+      "empty_summary_count": 0
+    },
+    "4-gram": {
+      "macro_copy_rate": 0.755028793403092,
+      "macro_novel_rate": 0.24497120659690796,
+      "micro_copy_rate": 0.7836197362604853,
+      "micro_novel_rate": 0.2163802637395147,
+      "empty_summary_count": 0
+    }
+  },
+  "extractive_fragments": {
+    "coverage": 0.9917612342926074,
+    "density": 19.393525637456726,
+    "fragment_count": 5.921322889469104
+  },
+  "mean_compression_ratio": 0.09846284219991248,
+  "runtime_seconds": 8171.593195029,
+  "examples_per_second": 1.406090553674365,
+  "peak_gpu_memory_gb": 3.5350685119628906,
+  "predictions_file": "e0_predictions.jsonl"
+}

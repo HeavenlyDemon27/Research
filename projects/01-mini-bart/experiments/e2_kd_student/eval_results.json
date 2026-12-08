@@ -1,0 +1,86 @@
+{
+  "model": "E2",
+  "model_name": "Mini-BART knowledge-distilled student",
+  "checkpoint": "best_kd_checkpoint.pt",
+  "checkpoint_path": "/content/drive/MyDrive/MiniBART_Research/E2/Final/FullRun_BS1_GA8_Epochs2/best_kd_checkpoint.pt",
+  "dataset": "abisee/cnn_dailymail:3.0.0",
+  "split": "test",
+  "num_examples": 11490,
+  "architecture": {
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "parameters": 229933056
+  },
+  "training": {
+    "objective": "cross_entropy_plus_knowledge_distillation",
+    "teacher": "facebook/bart-large-cnn",
+    "epochs": 2,
+    "successful_optimizer_updates": 71750,
+    "planned_optimizer_updates": 71780,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "kd_lambda": 0.5,
+    "seed": 42
+  },
+  "generation_config": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "min_new_tokens": 0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 3,
+    "do_sample": false,
+    "early_stopping": true
+  },
+  "rouge": {
+    "rouge1": 0.4296040737110337,
+    "rouge2": 0.20070115314910397,
+    "rougeL": 0.29561305554993195,
+    "rougeLsum": 0.4000315288719948
+  },
+  "source_overlap": {
+    "1-gram": {
+      "macro_copy_rate": 0.989736578039731,
+      "macro_novel_rate": 0.010263421960269,
+      "micro_copy_rate": 0.991529918004,
+      "micro_novel_rate": 0.008470081996,
+      "empty_summary_count": 0
+    },
+    "2-gram": {
+      "macro_copy_rate": 0.877589145681,
+      "macro_novel_rate": 0.122410854319,
+      "micro_copy_rate": 0.8889030689,
+      "micro_novel_rate": 0.1110969311,
+      "empty_summary_count": 0
+    },
+    "4-gram": {
+      "macro_copy_rate": 0.68668082781,
+      "macro_novel_rate": 0.31331917219,
+      "micro_copy_rate": 0.7104683059,
+      "micro_novel_rate": 0.2895316941,
+      "empty_summary_count": 0
+    }
+  },
+  "extractive_fragments": {
+    "coverage": 0.989736578039731,
+    "density": 15.1077651389,
+    "fragment_count": 8.2120974761
+  },
+  "compression": {
+    "mean_compression_ratio": 0.1033909671,
+    "median_compression_ratio": 0.0919175911
+  },
+  "prediction_length_tokens": {
+    "mean": 57.603,
+    "median": 56
+  },
+  "runtime_seconds": 8436.0472,
+  "mean_latency_seconds": 0.7342,
+  "examples_per_second": 1.362,
+  "peak_gpu_memory_gb": 3.3775,
+  "postprocessing_runtime_seconds": 63.38,
+  "predictions_file": "e2_predictions.jsonl"
+}

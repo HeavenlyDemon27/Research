@@ -1,0 +1,75 @@
+
+{
+  "experiment": "E2",
+  "experiment_name": "Mini-BART Knowledge-Distilled Student",
+  "model_type": "student",
+  "model_name": "facebook/bart-large-cnn",
+
+  "model_architecture": {
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "initialization": "teacher_weight_initialization",
+    "initialization_method": "selected_teacher_layers",
+    "parameter_count": 229933056
+  },
+
+  "training": {
+    "objective": "cross_entropy_plus_knowledge_distillation",
+    "knowledge_distillation": true,
+
+    "teacher": "facebook/bart-large-cnn",
+    "teacher_frozen": true,
+
+    "temperature": 2.0,
+    "lambda_kd": 0.5,
+
+    "num_epochs": 2,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+
+    "learning_rate": 0.00005,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "max_grad_norm": 1.0,
+
+    "checkpoint_every_steps": 500,
+    "global_step_definition": "successful_optimizer_updates",
+
+    "planned_optimizer_updates": 71780,
+    "successful_optimizer_updates": 71750,
+
+    "dataset": "abisee/cnn_dailymail",
+    "dataset_version": "3.0.0",
+    "training_split": "train",
+    "validation_split": "validation",
+    "training_examples": 287113,
+    "validation_examples": 13368,
+
+    "seed": 42
+  },
+
+  "checkpoint": {
+    "type": "best_validation_checkpoint",
+    "filename": "best_kd_checkpoint.pt",
+    "global_step": 71750,
+    "epoch": 2,
+    "best_validation_loss": 2.0146115093159236,
+    "size_gb": 0.857
+  },
+
+  "dataset": "abisee/cnn_dailymail",
+  "dataset_version": "3.0.0",
+  "evaluation_split": "test",
+  "test_examples": 11490,
+
+  "generation_config": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "min_new_tokens": 0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 3,
+    "do_sample": false,
+    "early_stopping": true
+  }
+}

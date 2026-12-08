@@ -1,0 +1,48 @@
+
+{
+  "experiment": "E1",
+  "experiment_name": "Mini-BART Supervised Student",
+  "model_type": "student",
+  "model_name": "facebook/bart-large-cnn",
+
+  "model_architecture": {
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "initialization": "teacher_weight_initialization",
+    "initialization_method": "selected_teacher_layers",
+    "parameter_count": 229933056
+  },
+
+  "training": {
+    "objective": "supervised_cross_entropy",
+    "knowledge_distillation": false,
+    "dataset": "abisee/cnn_dailymail",
+    "dataset_version": "3.0.0",
+    "training_split": "train",
+    "validation_split": "validation",
+    "training_examples": 287113,
+    "validation_examples": 13368,
+    "seed": 42
+  },
+
+  "checkpoint": {
+    "type": "best_validation_checkpoint",
+    "filename": "best_checkpoint.pt",
+    "source": "E1 training run"
+  },
+
+  "dataset": "abisee/cnn_dailymail",
+  "dataset_version": "3.0.0",
+  "evaluation_split": "test",
+  "test_examples": 11490,
+
+  "generation_config": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "min_new_tokens": 0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 3,
+    "do_sample": false,
+    "early_stopping": true
+  }
+}

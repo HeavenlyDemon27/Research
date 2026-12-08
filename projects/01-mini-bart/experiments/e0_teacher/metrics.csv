@@ -1,0 +1,11 @@
+metric,value,unit,split
+rouge1,0.43605865595701615,score,test
+rouge2,0.21096750580132317,	score,	test
+rougeL,0.30931452448492325,	score,	test
+rougeLsum,0.3747509494245864,	score,	test
+novelty_1gram_macro,0.00823876570739257,proportion,test
+novelty_2gram_macro,0.09638388576144319,proportion,test
+novelty_4gram_macro,0.24497120659690796,proportion,test
+extractive_density,	19.393525637456726,	score,	test
+fragment_count,5.921322889469104,	count,	test
+compression_ratio,0.09846284219991248,	proportion,	test
