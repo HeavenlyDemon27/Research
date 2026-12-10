@@ -4,9 +4,9 @@ Repository for four research projects. Each project has its own code, notebooks,
 
 ## Projects
 - `projects/01-mini-bart`: Mini-BART compression and summarization behavior
-- `projects/02-neural-ode`: TBD
+- `projects/02-NeRF`: TBD
 - `projects/03-gnn-drug-discovery`: TBD
-- `projects/04-project`: TBD
+- `projects/04-neural-ode`: TBD
 
 ## Workflow
 - Source code and small documentation files are version-controlled with Git.
