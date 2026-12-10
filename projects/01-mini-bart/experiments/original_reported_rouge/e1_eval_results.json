@@ -1,0 +1,57 @@
+{
+  "model": "E1",
+  "model_name": "Mini-BART supervised student",
+  "checkpoint": "best_checkpoint.pt",
+  "checkpoint_path": "/kaggle/input/datasets/raghavsharma027/best-checkpoint-pt/best_checkpoint.pt",
+  "dataset": "abisee/cnn_dailymail:3.0.0",
+  "split": "test",
+  "num_examples": 11490,
+  "generation_config": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "min_new_tokens": 0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 3,
+    "do_sample": false,
+    "early_stopping": true
+  },
+  "rouge": {
+    "rouge1": 0.42968926861582135,
+    "rouge2": 0.2007172569047237,
+    "rougeL": 0.2963062296445422,
+    "rougeLsum": 0.4005835316617885
+  },
+  "source_overlap": {
+    "1-gram": {
+      "macro_copy_rate": 0.987958595070551,
+      "macro_novel_rate": 0.0120414049294491,
+      "micro_copy_rate": 0.9901670837103197,
+      "micro_novel_rate": 0.0098329162896803,
+      "empty_summary_count": 0
+    },
+    "2-gram": {
+      "macro_copy_rate": 0.8665045576128654,
+      "macro_novel_rate": 0.1334954423871346,
+      "micro_copy_rate": 0.8794803566179974,
+      "micro_novel_rate": 0.1205196433820026,
+      "empty_summary_count": 0
+    },
+    "4-gram": {
+      "macro_copy_rate": 0.665232254765352,
+      "macro_novel_rate": 0.334767745234648,
+      "micro_copy_rate": 0.692165926656138,
+      "micro_novel_rate": 0.307834073343862,
+      "empty_summary_count": 0
+    }
+  },
+  "extractive_fragments": {
+    "coverage": 0.987958595070551,
+    "density": 14.33734230503046,
+    "fragment_count": 8.641079199304
+  },
+  "mean_compression_ratio": 0.102704118659846,
+  "runtime_seconds": 4643.611422,
+  "examples_per_second": 2.4743672447,
+  "peak_gpu_memory_gb": 1.9406,
+  "predictions_file": "e1_predictions.jsonl"
+}

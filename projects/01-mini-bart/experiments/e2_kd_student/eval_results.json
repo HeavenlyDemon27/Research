@@ -1,31 +1,9 @@
 {
   "model": "E2",
-  "model_name": "Mini-BART knowledge-distilled student",
-  "checkpoint": "best_kd_checkpoint.pt",
-  "checkpoint_path": "/content/drive/MyDrive/MiniBART_Research/E2/Final/FullRun_BS1_GA8_Epochs2/best_kd_checkpoint.pt",
+  "model_name": "Mini-BART 6E/6D + CE/KD",
   "dataset": "abisee/cnn_dailymail:3.0.0",
   "split": "test",
   "num_examples": 11490,
-  "architecture": {
-    "encoder_layers": 6,
-    "decoder_layers": 6,
-    "parameters": 229933056
-  },
-  "training": {
-    "objective": "cross_entropy_plus_knowledge_distillation",
-    "teacher": "facebook/bart-large-cnn",
-    "epochs": 2,
-    "successful_optimizer_updates": 71750,
-    "planned_optimizer_updates": 71780,
-    "per_device_batch_size": 1,
-    "gradient_accumulation_steps": 8,
-    "effective_batch_size": 8,
-    "learning_rate": 5e-05,
-    "weight_decay": 0.01,
-    "warmup_ratio": 0.06,
-    "kd_lambda": 0.5,
-    "seed": 42
-  },
   "generation_config": {
     "num_beams": 4,
     "max_new_tokens": 128,
@@ -36,10 +14,10 @@
     "early_stopping": true
   },
   "rouge": {
-    "rouge1": 0.4296040737110337,
-    "rouge2": 0.20070115314910397,
-    "rougeL": 0.29561305554993195,
-    "rougeLsum": 0.4000315288719948
+    "rouge1": 0.42965077820686537,
+    "rouge2": 0.20066267587767683,
+    "rougeL": 0.2956403665366856,
+    "rougeLsum": 0.4000787740758357
   },
   "source_overlap": {
     "1-gram": {
@@ -57,7 +35,7 @@
       "empty_summary_count": 0
     },
     "4-gram": {
-      "macro_copy_rate": 0.68668082781,
+      "macro_copy_rate": 0.6866808278100001,
       "macro_novel_rate": 0.31331917219,
       "micro_copy_rate": 0.7104683059,
       "micro_novel_rate": 0.2895316941,
@@ -78,9 +56,42 @@
     "median": 56
   },
   "runtime_seconds": 8436.0472,
+  "postprocessing_runtime_seconds": 63.38,
   "mean_latency_seconds": 0.7342,
   "examples_per_second": 1.362,
   "peak_gpu_memory_gb": 3.3775,
-  "postprocessing_runtime_seconds": 63.38,
+  "evaluation_provenance": {
+    "rouge_metric": "Hugging Face evaluate.load('rouge')",
+    "evaluate_version": "0.4.6",
+    "use_stemmer": true,
+    "aggregate_call": "rouge.compute(predictions, references, use_stemmer=True)",
+    "per_example_call": "rouge.compute(predictions, references, use_stemmer=True, use_aggregator=False)",
+    "canonical_rouge_values_source": "finalized statistical_significance.json aggregate_scores",
+    "paired_bootstrap_resamples": 20000,
+    "paired_permutation_resamples": 20000,
+    "multiple_comparison_correction": "Holm-Bonferroni across 12 ROUGE hypotheses"
+  },
+  "checkpoint": "best_kd_checkpoint.pt",
+  "checkpoint_path": "/content/drive/MyDrive/MiniBART_Research/E2/Final/FullRun_BS1_GA8_Epochs2/best_kd_checkpoint.pt",
+  "architecture": {
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "parameters": 229933056
+  },
+  "training": {
+    "objective": "cross_entropy_plus_knowledge_distillation",
+    "teacher": "facebook/bart-large-cnn",
+    "epochs": 2,
+    "successful_optimizer_updates": 71750,
+    "planned_optimizer_updates": 71780,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "kd_lambda": 0.5,
+    "seed": 42
+  },
   "predictions_file": "e2_predictions.jsonl"
 }

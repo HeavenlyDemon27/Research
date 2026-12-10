@@ -1,222 +1,328 @@
 {
-  "status": "preliminary; not publication-final",
-  "dataset": "abisee/cnn_dailymail:3.0.0",
-  "split": "test",
+  "status": "finalized_from_exact_project_evaluate_rouge_call",
   "n_examples": 11490,
-  "bootstrap": {
-    "method": "paired example-level bootstrap; resample aligned test examples with replacement",
-    "resamples": 20000,
-    "confidence_level": 0.95,
-    "seed": null,
-    "notes": [
-      "The previously reported ROUGE bootstrap used a local per-example implementation; its means differed slightly from the aggregate evaluation scores.",
-      "Exact evaluate/ROUGE implementation reproduction, ROUGE-Lsum, empirical p-values and multiple-comparison correction for ROUGE remain to be completed.",
-      "Do not cite the ROUGE bootstrap values below as final inferential results."
-    ]
+  "metric": "Hugging Face evaluate.load('rouge')",
+  "metric_call": {
+    "aggregate": "rouge.compute(predictions, references, use_stemmer=True)",
+    "per_example": "rouge.compute(predictions, references, use_stemmer=True, use_aggregator=False)"
   },
-  "rouge_preliminary": [
+  "use_stemmer": true,
+  "evaluate_version": "0.4.6",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "seed": 42,
+  "bootstrap_resamples": 20000,
+  "confidence_interval": "percentile paired bootstrap, 95%",
+  "p_value_method": "paired two-sided sign-flip permutation test; plus-one correction",
+  "multiple_comparison_correction": "Holm-Bonferroni across 12 ROUGE hypotheses",
+  "alpha": 0.05,
+  "aggregate_scores": {
+    "E0": {
+      "rouge1": 0.4359988050139681,
+      "rouge2": 0.21097968610465212,
+      "rougeL": 0.30929138126783473,
+      "rougeLsum": 0.37485780034884353
+    },
+    "E1": {
+      "rouge1": 0.42984535233879884,
+      "rouge2": 0.20077123179976178,
+      "rougeL": 0.2962652240774614,
+      "rougeLsum": 0.4007083212803841
+    },
+    "E2": {
+      "rouge1": 0.42965077820686537,
+      "rouge2": 0.20066267587767683,
+      "rougeL": 0.2956403665366856,
+      "rougeLsum": 0.4000787740758357
+    }
+  },
+  "aggregate_reproduction_checks": {
+    "E0": {
+      "rouge1": {
+        "expected_recorded": 0.43605865595701615,
+        "reproduced": 0.4359988050139681,
+        "difference": -5.985094304805649e-05,
+        "within_tolerance": true
+      },
+      "rouge2": {
+        "expected_recorded": 0.21096750580132317,
+        "reproduced": 0.21097968610465212,
+        "difference": 1.2180303328945818e-05,
+        "within_tolerance": true
+      },
+      "rougeL": {
+        "expected_recorded": 0.30931452448492325,
+        "reproduced": 0.30929138126783473,
+        "difference": -2.3143217088517076e-05,
+        "within_tolerance": true
+      },
+      "rougeLsum": {
+        "expected_recorded": 0.3747509494245864,
+        "reproduced": 0.37485780034884353,
+        "difference": 0.00010685092425710696,
+        "within_tolerance": true
+      }
+    },
+    "E1": {
+      "rouge1": {
+        "expected_recorded": 0.42968926861582135,
+        "reproduced": 0.42984535233879884,
+        "difference": 0.00015608372297748474,
+        "within_tolerance": true
+      },
+      "rouge2": {
+        "expected_recorded": 0.2007172569047237,
+        "reproduced": 0.20077123179976178,
+        "difference": 5.3974895038083615e-05,
+        "within_tolerance": true
+      },
+      "rougeL": {
+        "expected_recorded": 0.2963062296445422,
+        "reproduced": 0.2962652240774614,
+        "difference": -4.100556708075409e-05,
+        "within_tolerance": true
+      },
+      "rougeLsum": {
+        "expected_recorded": 0.4005835316617885,
+        "reproduced": 0.4007083212803841,
+        "difference": 0.0001247896185955777,
+        "within_tolerance": true
+      }
+    },
+    "E2": {
+      "rouge1": {
+        "expected_recorded": 0.4296040737110337,
+        "reproduced": 0.42965077820686537,
+        "difference": 4.670449583166203e-05,
+        "within_tolerance": true
+      },
+      "rouge2": {
+        "expected_recorded": 0.20070115314910397,
+        "reproduced": 0.20066267587767683,
+        "difference": -3.847727142713975e-05,
+        "within_tolerance": true
+      },
+      "rougeL": {
+        "expected_recorded": 0.29561305554993195,
+        "reproduced": 0.2956403665366856,
+        "difference": 2.7310986753625865e-05,
+        "within_tolerance": true
+      },
+      "rougeLsum": {
+        "expected_recorded": 0.4000315288719948,
+        "reproduced": 0.4000787740758357,
+        "difference": 4.724520384091768e-05,
+        "within_tolerance": true
+      }
+    }
+  },
+  "aggregate_all_within_tolerance": true,
+  "tests": [
     {
       "comparison": "E0-E1",
+      "first_model": "E0",
+      "second_model": "E1",
       "metric": "rouge1",
-      "difference": 0.00618,
-      "ci95": [
-        0.00427,
-        0.00809
+      "difference_first_minus_second": 0.006254264914665075,
+      "bootstrap_95_percentile_ci": [
+        0.004371232104656479,
+        0.008197112228333829
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E0-E1",
+      "first_model": "E0",
+      "second_model": "E1",
       "metric": "rouge2",
-      "difference": 0.01017,
-      "ci95": [
-        0.00828,
-        0.01206
+      "difference_first_minus_second": 0.010173189046247496,
+      "bootstrap_95_percentile_ci": [
+        0.008280210016186462,
+        0.012064927505902146
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E0-E1",
+      "first_model": "E0",
+      "second_model": "E1",
       "metric": "rougeL",
-      "difference": 0.01303,
-      "ci95": [
-        0.01113,
-        0.01495
+      "difference_first_minus_second": 0.013050575203965992,
+      "bootstrap_95_percentile_ci": [
+        0.01115156683452445,
+        0.014959420437218483
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
+    },
+    {
+      "comparison": "E0-E1",
+      "first_model": "E0",
+      "second_model": "E1",
+      "metric": "rougeLsum",
+      "difference_first_minus_second": -0.025785370481184195,
+      "bootstrap_95_percentile_ci": [
+        -0.027673750763510696,
+        -0.023865223916891214
+      ],
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E0-E2",
+      "first_model": "E0",
+      "second_model": "E2",
       "metric": "rouge1",
-      "difference": 0.00632,
-      "ci95": [
-        0.00445,
-        0.00818
+      "difference_first_minus_second": 0.006390045457817337,
+      "bootstrap_95_percentile_ci": [
+        0.0045258692373456,
+        0.008275501532010938
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E0-E2",
+      "first_model": "E0",
+      "second_model": "E2",
       "metric": "rouge2",
-      "difference": 0.01031,
-      "ci95": [
-        0.00843,
-        0.01217
+      "difference_first_minus_second": 0.010319775836289576,
+      "bootstrap_95_percentile_ci": [
+        0.008466882842407762,
+        0.0122064526153907
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E0-E2",
+      "first_model": "E0",
+      "second_model": "E2",
       "metric": "rougeL",
-      "difference": 0.01369,
-      "ci95": [
-        0.01183,
-        0.01558
+      "difference_first_minus_second": 0.0137146790243598,
+      "bootstrap_95_percentile_ci": [
+        0.011838693247943052,
+        0.01560236409729228
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
+    },
+    {
+      "comparison": "E0-E2",
+      "first_model": "E0",
+      "second_model": "E2",
+      "metric": "rougeLsum",
+      "difference_first_minus_second": -0.02518954619659814,
+      "bootstrap_95_percentile_ci": [
+        -0.027077482984697875,
+        -0.023244985321569517
+      ],
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 0,
+      "p_value_raw": 4.999750012499375e-05,
+      "p_value_holm_adjusted": 0.000599970001499925,
+      "significant_holm_0_05": true
     },
     {
       "comparison": "E1-E2",
+      "first_model": "E1",
+      "second_model": "E2",
       "metric": "rouge1",
-      "difference": 0.00014,
-      "ci95": [
-        -0.0014,
-        0.00169
+      "difference_first_minus_second": 0.00013578054315226056,
+      "bootstrap_95_percentile_ci": [
+        -0.0014264858135218774,
+        0.0016786155025780435
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 17307,
+      "p_value_raw": 0.8653567321633918,
+      "p_value_holm_adjusted": 1.0,
+      "significant_holm_0_05": false
     },
     {
       "comparison": "E1-E2",
+      "first_model": "E1",
+      "second_model": "E2",
       "metric": "rouge2",
-      "difference": 0.00014,
-      "ci95": [
-        -0.00136,
-        0.00164
+      "difference_first_minus_second": 0.00014658679004207832,
+      "bootstrap_95_percentile_ci": [
+        -0.00135563263882641,
+        0.0016266114430731349
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 16951,
+      "p_value_raw": 0.8475576221188941,
+      "p_value_holm_adjusted": 1.0,
+      "significant_holm_0_05": false
     },
     {
       "comparison": "E1-E2",
+      "first_model": "E1",
+      "second_model": "E2",
       "metric": "rougeL",
-      "difference": 0.00066,
-      "ci95": [
-        -0.00082,
-        0.00217
+      "difference_first_minus_second": 0.0006641038203938086,
+      "bootstrap_95_percentile_ci": [
+        -0.0008167899506579725,
+        0.0021541469020381985
       ],
-      "p_value": null
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 7666,
+      "p_value_raw": 0.3833308334583271,
+      "p_value_holm_adjusted": 1.0,
+      "significant_holm_0_05": false
+    },
+    {
+      "comparison": "E1-E2",
+      "first_model": "E1",
+      "second_model": "E2",
+      "metric": "rougeLsum",
+      "difference_first_minus_second": 0.0005958242845860528,
+      "bootstrap_95_percentile_ci": [
+        -0.0009671077235368039,
+        0.0021523487402131496
+      ],
+      "permutation_test": "paired two-sided sign-flip",
+      "permutation_resamples": 20000,
+      "permutation_extreme_count": 9064,
+      "p_value_raw": 0.45322733863306836,
+      "p_value_holm_adjusted": 1.0,
+      "significant_holm_0_05": false
     }
   ],
-  "novelty_preliminary": [
-    {
-      "comparison": "E1-E0",
-      "metric": "macro_novel_1gram",
-      "difference": 0.0038,
-      "difference_percentage_points": 0.38,
-      "ci95_percentage_points": [
-        0.334,
-        0.426
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E1-E0",
-      "metric": "macro_novel_2gram",
-      "difference": 0.03711,
-      "difference_percentage_points": 3.711,
-      "ci95_percentage_points": [
-        3.526,
-        3.893
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E1-E0",
-      "metric": "macro_novel_4gram",
-      "difference": 0.0898,
-      "difference_percentage_points": 8.98,
-      "ci95_percentage_points": [
-        8.615,
-        9.337
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E2-E0",
-      "metric": "macro_novel_1gram",
-      "difference": 0.00202,
-      "difference_percentage_points": 0.202,
-      "ci95_percentage_points": [
-        0.16,
-        0.245
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E2-E0",
-      "metric": "macro_novel_2gram",
-      "difference": 0.02603,
-      "difference_percentage_points": 2.603,
-      "ci95_percentage_points": [
-        2.422,
-        2.786
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E2-E0",
-      "metric": "macro_novel_4gram",
-      "difference": 0.06835,
-      "difference_percentage_points": 6.835,
-      "ci95_percentage_points": [
-        6.48,
-        7.191
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E1-E2",
-      "metric": "macro_novel_1gram",
-      "difference": 0.00178,
-      "difference_percentage_points": 0.178,
-      "ci95_percentage_points": [
-        0.139,
-        0.216
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E1-E2",
-      "metric": "macro_novel_2gram",
-      "difference": 0.01108,
-      "difference_percentage_points": 1.108,
-      "ci95_percentage_points": [
-        0.965,
-        1.251
-      ],
-      "empirical_p_value": "<0.0001"
-    },
-    {
-      "comparison": "E1-E2",
-      "metric": "macro_novel_4gram",
-      "difference": 0.02145,
-      "difference_percentage_points": 2.145,
-      "ci95_percentage_points": [
-        1.869,
-        2.421
-      ],
-      "empirical_p_value": "<0.0001"
-    }
-  ],
-  "interpretation": [
-    "Preliminary ROUGE intervals suggest E0 exceeds E1 and E2 on ROUGE-1/2/L; E1-E2 intervals include zero.",
-    "Preliminary novelty intervals exclude zero for all nine comparisons; E1 is more novel than E2, and E2 more novel than E0.",
-    "Novel n-gram novelty is a lexical behavior measure, not proof of factuality or genuinely better abstraction."
-  ],
-  "finalization_requirements": [
-    "Recompute per-example ROUGE using the exact evaluation package/configuration used for reported aggregate ROUGE.",
-    "Include ROUGE-Lsum.",
-    "Report bootstrap seed and exact p-value calculation.",
-    "Apply and document a multiple-comparison correction.",
-    "Replace or clearly retain preliminary results alongside finalized results."
-  ]
+  "per_example_scores_file": "/content/drive/MyDrive/MiniBART_Research/prediction/rouge_final/per_example_rouge.csv",
+  "runtime_seconds": 248.15552377700806
 }

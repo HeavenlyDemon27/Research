@@ -1,8 +1,6 @@
 {
   "model": "E1",
-  "model_name": "Mini-BART supervised student",
-  "checkpoint": "best_checkpoint.pt",
-  "checkpoint_path": "/kaggle/input/datasets/raghavsharma027/best-checkpoint-pt/best_checkpoint.pt",
+  "model_name": "Mini-BART 6E/6D",
   "dataset": "abisee/cnn_dailymail:3.0.0",
   "split": "test",
   "num_examples": 11490,
@@ -16,42 +14,74 @@
     "early_stopping": true
   },
   "rouge": {
-    "rouge1": 0.42968926861582135,
-    "rouge2": 0.2007172569047237,
-    "rougeL": 0.2963062296445422,
-    "rougeLsum": 0.4005835316617885
+    "rouge1": 0.42984535233879884,
+    "rouge2": 0.20077123179976178,
+    "rougeL": 0.2962652240774614,
+    "rougeLsum": 0.4007083212803841
   },
   "source_overlap": {
     "1-gram": {
-      "macro_copy_rate": 0.987958595070551,
-      "macro_novel_rate": 0.0120414049294491,
-      "micro_copy_rate": 0.9901670837103197,
-      "micro_novel_rate": 0.0098329162896803,
+      "macro_copy_rate": 0.9879585950700001,
+      "macro_novel_rate": 0.01204140493,
+      "micro_copy_rate": 0.99016708371,
+      "micro_novel_rate": 0.00983291629,
       "empty_summary_count": 0
     },
     "2-gram": {
-      "macro_copy_rate": 0.8665045576128654,
-      "macro_novel_rate": 0.1334954423871346,
-      "micro_copy_rate": 0.8794803566179974,
-      "micro_novel_rate": 0.1205196433820026,
+      "macro_copy_rate": 0.8665045576,
+      "macro_novel_rate": 0.1334954424,
+      "micro_copy_rate": 0.87948035662,
+      "micro_novel_rate": 0.12051964338,
       "empty_summary_count": 0
     },
     "4-gram": {
-      "macro_copy_rate": 0.665232254765352,
-      "macro_novel_rate": 0.334767745234648,
-      "micro_copy_rate": 0.692165926656138,
-      "micro_novel_rate": 0.307834073343862,
+      "macro_copy_rate": 0.6652322548,
+      "macro_novel_rate": 0.3347677452,
+      "micro_copy_rate": 0.69216592666,
+      "micro_novel_rate": 0.30783407334,
       "empty_summary_count": 0
     }
   },
   "extractive_fragments": {
-    "coverage": 0.987958595070551,
-    "density": 14.33734230503046,
-    "fragment_count": 8.641079199304
+    "coverage": 0.9879585951,
+    "density": 14.337342305,
+    "fragment_count": 8.6410791993
   },
-  "mean_compression_ratio": 0.102704118659846,
+  "compression": {
+    "mean_compression_ratio": 0.10270411866,
+    "median_compression_ratio": null
+  },
+  "prediction_length_tokens": {
+    "mean": null,
+    "median": null
+  },
   "runtime_seconds": 4643.611422,
+  "postprocessing_runtime_seconds": null,
+  "mean_latency_seconds": null,
   "examples_per_second": 2.4743672447,
   "peak_gpu_memory_gb": 1.9406,
+  "evaluation_provenance": {
+    "rouge_metric": "Hugging Face evaluate.load('rouge')",
+    "evaluate_version": "0.4.6",
+    "use_stemmer": true,
+    "aggregate_call": "rouge.compute(predictions, references, use_stemmer=True)",
+    "per_example_call": "rouge.compute(predictions, references, use_stemmer=True, use_aggregator=False)",
+    "canonical_rouge_values_source": "finalized statistical_significance.json aggregate_scores",
+    "paired_bootstrap_resamples": 20000,
+    "paired_permutation_resamples": 20000,
+    "multiple_comparison_correction": "Holm-Bonferroni across 12 ROUGE hypotheses"
+  },
+  "checkpoint": "best_checkpoint.pt",
+  "architecture": {
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "parameters": 229933056
+  },
+  "training": {
+    "objective": "cross_entropy",
+    "epochs": null,
+    "successful_optimizer_updates": null,
+    "note": "Training details not populated where the current source artifact did not provide verified values."
+  },
   "predictions_file": "e1_predictions.jsonl"
 }
