@@ -53,3 +53,5 @@ These results indicate a quality–efficiency and copying-behaviour trade-off un
 
 ## Reproducibility notes
 ROUGE aggregates were reproduced with `evaluate.load('rouge')`, `use_stemmer=True` (Evaluate 0.4.6). The significance analysis used 20,000 paired bootstrap resamples and 20,000 paired sign-flip permutation resamples, with Holm-Bonferroni correction across 12 ROUGE hypotheses. Missing training-run metadata and timing details are intentionally left unspecified where not verified in the current source artifacts.
+
+The evaluation used the shared E0/E1/E2 generation configuration. The full checkpoint path is recorded in `eval_results.json`; the portable checkpoint filename is recorded here and in `config.json`. Any missing training hyperparameters should be added only from the original training log/config, not inferred.
