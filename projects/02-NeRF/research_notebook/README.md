@@ -58,4 +58,43 @@ Research insights ->	Markdown
 ## 8. References
 [Paper sections, documentation and other sources.]
 
+# Template for experiments
+- experiments should have reproducible record
+- for ex:
+
+# Experiment 001 — Baseline NeRF
+
+## Objective
+Reproduce the original NeRF baseline.
+
+## Dataset
+[Dataset name and scene]
+
+## Configuration
+- Number of training views:
+- Image resolution:
+- Network architecture:
+- Positional encoding:
+- Training iterations:
+- Learning rate:
+- Hardware:
+
+## Results
+- PSNR:
+- SSIM:
+- LPIPS:
+
+## Observations
+[What happened?]
+
+## Problems encountered
+[Errors, unexpected behavior, etc.]
+
+## Conclusion
+[What did we learn?]
+
+## Next steps
+[What should we investigate next?]
+
+
 
