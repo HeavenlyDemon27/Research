@@ -68,3 +68,16 @@ uses to predict density and color.
 
 - Nerfstudio: Camera Models
   https://docs.nerf.studio/nerfology/model_components/visualize_cameras.html
+
+
+## 7. Camera Geometry Learning Checklist
+
+- [x] World coordinate system
+- [x] Camera coordinate system
+- [ ] Camera pose
+- [ ] Rotation and translation
+- [ ] Coordinate transformations
+- [ ] Camera intrinsics
+- [ ] Camera extrinsics
+- [ ] Camera ray generation
+
