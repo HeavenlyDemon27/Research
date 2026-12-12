@@ -81,3 +81,76 @@ uses to predict density and color.
 - [ ] Camera extrinsics
 - [ ] Camera ray generation
 
+
+## 8. Camera Pose
+
+Camera pose describes the position and orientation
+of a camera in a 3D environment.
+
+Camera Pose = Position + Orientation
+
+## 9. Translation
+
+Translation describes the camera's position
+in world coordinates.
+
+It is represented by a 3D vector:
+
+C = [Cx, Cy, Cz]^T
+
+## 10. Rotation
+
+Rotation describes the camera's orientation.
+
+It is represented mathematically using
+rotation matrices.
+
+A rotation matrix changes the direction of
+a vector while preserving its length.
+
+## 11. Coordinate Transformations
+
+Coordinate transformations convert a point
+between different reference frames.
+
+World-to-camera transformation:
+
+Pc = Rcw(Pw - C)
+
+Where:
+- Pw = Point in world coordinates
+- Pc = Point in camera coordinates
+- C = Camera position in world coordinates
+- Rcw = World-to-camera rotation matrix
+
+## 12. Camera-to-World and World-to-Camera
+
+Camera-to-world:
+
+Pw = Rwc Pc + C
+
+World-to-camera:
+
+Pc = Rcw Pw + t
+
+Where:
+
+Rcw = Rwc^T
+
+t = -Rcw C
+
+Note: The extrinsic translation vector t is
+not generally the same as the physical camera
+position C.
+
+## 13. Relevance to NeRF
+
+Camera poses provide the information required
+to relate multiple images to a common 3D scene.
+
+NeRF uses camera information to generate
+rays corresponding to image pixels.
+
+These rays are subsequently used for
+volumetric rendering and scene reconstruction.
+
