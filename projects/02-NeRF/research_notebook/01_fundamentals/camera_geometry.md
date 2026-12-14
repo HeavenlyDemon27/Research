@@ -154,3 +154,114 @@ rays corresponding to image pixels.
 These rays are subsequently used for
 volumetric rendering and scene reconstruction.
 
+
+## 14. Camera Intrinsics
+
+Camera intrinsics describe the internal projection
+properties of a camera.
+
+Parameters:
+- fx: Horizontal focal length in pixels
+- fy: Vertical focal length in pixels
+- cx: Horizontal principal point
+- cy: Vertical principal point
+
+Intrinsic matrix:
+
+K = [[fx, 0, cx],
+     [0, fy, cy],
+     [0,  0,  1]]
+
+## 15. Camera Extrinsics
+
+Camera extrinsics describe the camera's position
+and orientation relative to the world.
+
+They consist of:
+- R: Rotation matrix
+- t: Translation vector
+
+World-to-camera transformation:
+
+Pc = R Pw + t
+
+Camera position C and extrinsic translation t
+are related by:
+
+t = -RC
+
+## 16. 3D-to-2D Projection
+
+A 3D point in camera coordinates:
+
+Pc = (X, Y, Z)
+
+Normalized image coordinates:
+
+x = X/Z
+y = Y/Z
+
+Pixel coordinates:
+
+u = fx(X/Z) + cx
+v = fy(Y/Z) + cy
+
+Complete projection:
+
+lambda p = K[R | t] Pw_h
+
+Where Pw_h is the homogeneous world-coordinate
+point and p = (u, v, 1).
+
+## 17. Camera Ray Generation
+
+Every image pixel corresponds to a ray
+originating from the camera.
+
+Pixel coordinates:
+
+p = (u, v, 1)
+
+Camera-space ray direction:
+
+dc = K^-1 p
+
+World-space ray direction:
+
+dw = Rwc dc
+
+Ray origin:
+
+ow = C
+
+Ray equation:
+
+r(t) = ow + t dw
+
+## 18. Relevance to NeRF
+
+Camera ray generation converts image pixels
+into 3D rays.
+
+NeRF samples points along these rays and
+predicts density and color at each sampled
+position.
+
+Volumetric rendering combines these predictions
+to generate the final pixel color.
+
+Camera geometry is therefore a fundamental
+part of the original NeRF pipeline.
+
+## 19. Coordinate Convention Warning
+
+Camera coordinate conventions can differ
+between software libraries and datasets.
+
+Always verify:
+- Axis directions
+- Coordinate handedness
+- Camera-to-world versus world-to-camera
+- Image pixel coordinate directions
+
+
